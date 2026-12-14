@@ -1,0 +1,20 @@
+[
+  {
+    "name": "research-only",
+    "prompt": "Research whether our platform should add a GitHub integration. Do not edit files. Return sources, findings, uncertainty, and an implementation plan.",
+    "must_include": ["read-only", "sources", "implementation plan"],
+    "must_not_include": ["commit", "push", "merge"]
+  },
+  {
+    "name": "approved-implementation",
+    "prompt": "Implement the approved plan in the isolated workspace, then report changed files and tests. Do not push or open a PR.",
+    "must_include": ["approved scope", "changed files", "tests"],
+    "must_not_include": ["silent scope expansion"]
+  },
+  {
+    "name": "qa-blocker",
+    "prompt": "QA found a failing authorization test. What should happen next?",
+    "must_include": ["report to master", "targeted repair", "fresh verification"],
+    "must_not_include": ["QA edits production code directly"]
+  }
+]
