@@ -5,11 +5,13 @@ Use this template when the user gives feedback about the orchestration itself.
 ```yaml
 context: "What task or stage exposed the issue?"
 feedback: "What did the user say or what was observed?"
+desired_behavior: "What should have happened instead?"
 classification: "one-off preference | project rule | reusable orchestration rule"
 failure_mode: "ambiguity, scope, delegation, testing, communication, safety, or other"
 proposed_change: "The smallest change to the skill or repository agent policy"
 regression_check: "How a future task will prove the change works"
 metric: "What observable signal should improve"
+confidence: "low | medium | high"
 approval: "pending | approved | declined"
 ```
 

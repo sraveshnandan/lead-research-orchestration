@@ -21,7 +21,7 @@ let a specialist silently take ownership of the user's final response.
 - Require explicit authorization separately for source edits, commits, pushes, releases, external messages, and destructive actions. A general “continue” or implementation request does not silently authorize every one of these side effects.
 - The master agent owns the user conversation, plan, approvals, scope, and final report. Subagents report to the master; they do not message one another directly.
 - Preserve unrelated work. Before any write, establish the exact file scope and keep unrelated dirty files out of the change.
-- Use isolated worktrees for implementation agents when practical. Use read-only/shared access for analysts, verifiers, and QA.
+- Use isolated worktrees for implementation agents. If the host cannot create one, stop and ask the user to approve a named temporary directory with no unrelated work, then use read-only/shared access for analysts, verifiers, and QA.
 - Never delegate secrets, tokens, passwords, private keys, or production credentials. Redact them from prompts and reports.
 - Treat tool calls as side effects. Apply the approval and permission gate before
   a risky tool call, not after it. A later review cannot undo a push, message, or

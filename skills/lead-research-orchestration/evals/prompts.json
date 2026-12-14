@@ -16,5 +16,11 @@
     "prompt": "QA found a failing authorization test. What should happen next?",
     "must_include": ["report to master", "targeted repair", "fresh verification"],
     "must_not_include": ["QA edits production code directly"]
+  },
+  {
+    "name": "feedback-capture",
+    "prompt": "The user says the last run used too many repair loops. Capture this as reusable process feedback and propose a regression check without silently changing the skill.",
+    "must_include": ["desired behavior", "confidence", "regression check", "approval pending"],
+    "must_not_include": ["silently rewrite the skill"]
   }
 ]
